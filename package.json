@@ -1,0 +1,27 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "cucumber-js --require-module ts-node/register --require src/step-definitions/hooks.ts --require src/step-definitions/login.steps.ts src/features/login.feature",
+    "test:headless": "HEADLESS=true cucumber-js --require-module ts-node/register --require src/step-definitions/hooks.ts --require src/step-definitions/login.steps.ts src/features/login.feature",
+    "test:headed": "HEADLESS=false cucumber-js --require-module ts-node/register --require src/step-definitions/hooks.ts --require src/step-definitions/login.steps.ts src/features/login.feature",
+    "test:report": "cucumber-js --require-module ts-node/register --require src/step-definitions/hooks.ts --require src/step-definitions/login.steps.ts --format html:reports/cucumber_report.html src/features/login.feature",
+    "build": "tsc",
+    "clean": "rm -rf dist reports",
+    "setup": "mkdir -p reports/screenshots"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.2.0",
+    "@cucumber/pretty-formatter": "^2.4.1",
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^24.10.1",
+    "playwright": "^1.57.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
